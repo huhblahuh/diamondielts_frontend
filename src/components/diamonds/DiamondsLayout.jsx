@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import siteLogo from '../../assets/site-logo.webp';
+// logo giong het logo trong kit cac web Diamonds (lay tu Cong Bai Tap)
+import siteLogo from '../../assets/diamonds-logo.png';
 import { diamondsModeForRoute } from './studentLayoutPolicy';
 import { DRAW, GROUPS, PHASES, THEMES } from './themeArtwork';
 
@@ -135,9 +136,9 @@ export default function DiamondsLayout({ children }) {
   return <DiamondLayoutContext.Provider value={{ openThemePicker: () => setPickerOpen(true) }}>
     <Sky phase={phase} theme={theme} stars={stars} />
     <div className="dk-top">
-      <div className="dk-top-l">{isAuth && <a className="dk-pill dk-portal" href={portalLink.href}>← <span>Cổng bài tập</span></a>}</div>
+      <div className="dk-top-l">{isAuth && <a className="dk-pill dk-portal" href={portalLink.href}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg><span>Cổng bài tập</span></a>}</div>
       <div className="dk-logo"><img src={siteLogo} alt="" /><span className="dk-wm"><b>Diamonds</b> <i>IELTS</i></span><span className="dk-app">Speaking</span></div>
-      <div className="dk-top-r"><span className="dk-top-slot" id="dk-top-r" /><button className="dk-pill dk-themebtn" type="button" aria-label="Đổi chủ đề" onClick={() => setPickerOpen(true)}>▧</button></div>
+      <div className="dk-top-r"><span className="dk-top-slot" id="dk-top-r" /><button className="dk-pill dk-themebtn" type="button" aria-label="Đổi chủ đề" onClick={() => setPickerOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 16l5-5 4 4 3-3 6 6" /><circle cx="16" cy="9" r="1.6" /></svg></button></div>
     </div>
     {children}
     {pickerOpen && <div className="dk-sheet" onClick={(event) => { if (event.target === event.currentTarget) setPickerOpen(false); }}>
