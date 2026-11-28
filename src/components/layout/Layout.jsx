@@ -10,6 +10,7 @@ import userQuotaService from '../../api/services/userQuota.service';
 import authService from '../../api/services/auth.service';
 import NotificationCenter from '../../notifications/NotificationCenter';
 import { isStudentStudioRoute } from '../diamonds/studentLayoutPolicy';
+import { COPYRIGHT } from '../diamonds/copyright';
 import { useDiamondLayout } from '../diamonds/DiamondsLayout';
 import { notificationConnectionManager } from '../../notifications/NotificationConnectionManager';
 import {
@@ -703,6 +704,7 @@ export default function Layout() {
                             registerBackHandler,
                         }} />
                     </Suspense>
+                    {role === 'Student' && !isSpeakingStudioView && <footer className={styles.copyright}>{COPYRIGHT}</footer>}
                 </div>
             </main>
 

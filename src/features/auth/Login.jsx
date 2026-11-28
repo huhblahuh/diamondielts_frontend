@@ -1,3 +1,4 @@
+import { COPYRIGHT } from '../../components/diamonds/copyright';
 import { reportHandledError, setReportUser } from '../../utils/errorReporting.js';
 import React, { useRef, useState } from 'react';
 import styles from './Login.module.css';
@@ -211,6 +212,7 @@ export default function Login() {
                 </div>
 
             </div>
+            <footer className={styles.copyright}>{COPYRIGHT}</footer>
         </div>
     );
 }

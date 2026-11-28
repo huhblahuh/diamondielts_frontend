@@ -26,6 +26,7 @@ Hướng dẫn cho Claude khi làm việc trên kho này. Kho là phần giao di
 - Kit ở `public/diamonds-kit.js`. Không sửa tay. Có bản kit mới thì thay nguyên file.
 - Bạn dev đã dựng lại phần giao diện trong React (từ tháng 11/2026). Đọc `src/styles/README.md` trước khi đụng giao diện: `components/diamonds/DiamondsLayout.jsx` giữ cảnh nền, header và nút đổi chủ đề, `components/diamonds/studentLayoutPolicy.js` quyết định màn nào hiện cảnh nền, `design-tokens.css` giữ cỡ chữ và khoảng cách. File `DiamondsSkin.jsx` và hàm `modeFor()` trong ghi chú cũ không còn nữa.
 - CSS riêng từng màn nằm trong file `.module.css` của màn đó. Giữ phần ghi đè bạn dev đã làm cho học sinh và giáo viên.
+- Dòng bản quyền (thầy chốt 28/11/2026, giống kit bản 5 các web Diamonds): câu ở `src/components/diamonds/copyright.js` (năm tự ghi từ 2026 tới năm hiện tại). Hiện cuối trang đăng nhập (`Login.jsx`) và cuối các trang học sinh (`Layout.jsx`, trong `pageBody`, trừ màn luyện nói). Phía giáo viên, quản trị không hiện.
 - Nút ra khỏi tài khoản luôn ghi "Đăng xuất".
 - Không dùng `@import` Google Fonts trong CSS của trang tải lười. Từng làm trắng cả app.
 
