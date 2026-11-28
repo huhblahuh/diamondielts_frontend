@@ -324,3 +324,20 @@
 }
 .loginCard p { color: rgba(255,255,255,.65) !important; }
 .helperText, .statusText { color: rgba(255,255,255,.75) !important; }
+
+/* Dong ban quyen cuoi trang dang nhap (thay chot 28/11/2026) */
+.loginContainer { padding-bottom: 4.5rem; }
+.copyright {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}

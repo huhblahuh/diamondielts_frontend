@@ -1043,3 +1043,19 @@
 :global(body.dk-mode-scene) .prevPageLayer { display: none; }
 /* màn nền trơn: dải trời của kit thay cho thanh tiêu đề trắng, chỉ giữ thanh tiêu đề khi trang có nút riêng */
 :global(body.dk-mode-plain) .topHeader:not(:has(> :not(.hamburger):not(h2))) { display: none; }
+
+/* Dong ban quyen cuoi trang hoc sinh (thay chot 28/11/2026) */
+.copyright {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18px 16px 8px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #6b7288;
+}
+:global(body.dk-mode-scene) .copyright {
+    color: rgba(255, 255, 255, 0.82);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
