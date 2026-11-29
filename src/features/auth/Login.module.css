@@ -325,15 +325,24 @@
 .loginCard p { color: rgba(255,255,255,.65) !important; }
 .helperText, .statusText { color: rgba(255,255,255,.75) !important; }
 
-/* Dong ban quyen cuoi trang dang nhap (thay chot 28/11/2026) */
-.loginContainer { padding-bottom: 4.5rem; }
+/* Dong ban quyen cuoi trang dang nhap (thay chot 28/11/2026, 29/11/2026 giong kit ban 6):
+   luon nam duoi cung trang. Trang ngan thi sat day man hinh, khung dang nhap cao hon
+   man hinh thi cuon duoc va dong nay nam sau khung, khong noi che. */
+.loginContainer {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-bottom: 0;
+}
+.loginContainer > .loginCard { margin: auto; flex-shrink: 0; }
 .copyright {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    position: relative;
     z-index: 2;
-    padding: 0 16px;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18px 16px calc(12px + env(safe-area-inset-bottom, 0px));
     text-align: center;
     font-size: 12px;
     line-height: 1.5;
