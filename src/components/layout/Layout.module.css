@@ -1044,8 +1044,13 @@
 /* màn nền trơn: dải trời của kit thay cho thanh tiêu đề trắng, chỉ giữ thanh tiêu đề khi trang có nút riêng */
 :global(body.dk-mode-plain) .topHeader:not(:has(> :not(.hamburger):not(h2))) { display: none; }
 
-/* Dong ban quyen cuoi trang hoc sinh (thay chot 28/11/2026) */
+/* Dong ban quyen cuoi trang hoc sinh (thay chot 28/11/2026).
+   29/11/2026 giong kit ban 6: luon nam duoi cung trang. pageBody la khung cuon,
+   sticky top:100vh day dong nay xuong day pageBody khi trang ngan, trang dai thi
+   nam sau noi dung, khong noi che khi cuon. Mobile: pageBody da chua cho thanh menu day. */
 .copyright {
+    position: sticky;
+    top: 100vh;
     max-width: 640px;
     margin: 0 auto;
     padding: 18px 16px 8px;

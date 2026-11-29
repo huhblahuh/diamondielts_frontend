@@ -51,6 +51,28 @@ Web không cần làm gì thêm, miễn là CSS riêng của web viết đúng h
 - Ở `body.dk-mode-plain` mọi thứ phải đọc được trên nền sáng.
 - Muốn biết học sinh có đang bật Nền trơn: `DK.plain` (true/false), hoặc class `dk-plain-pref` trên `<body>`.
 
+## 3c. Nền trơn tối (kit bản 4, thầy chốt 19/11/2026)
+
+Bảng đổi chủ đề có 2 ô cạnh Ngẫu nhiên: "Nền trơn sáng" (Nền trơn cũ) và "Nền trơn tối". Bấm lại ô đang chọn thì về phong cảnh. Kit nhớ theo máy (`dk_plain` = 0, 1, 2) và nhận từ cổng qua `?plain=0|1|2`.
+- Chọn Nền trơn tối: `<body>` có cả `dk-mode-plain`, `dk-plain-pref` và `dk-plain-dark`. Các class `dk-` tự đổi sang nền xanh đen chữ sáng. Dải trời trên cùng luôn vẽ cảnh đêm (khung giờ night) bất kể giờ thật. Danh sách xổ xuống của `dk-select` cũng nền tối.
+- API: `DK.plainDark` (true/false), `DK.setPlain(0|1|2)` (vẫn nhận true/false như bản 3, thêm `"dark"` hoặc 2).
+- Web nào có khối CSS riêng tô màu sáng thì tự thêm bản tối dưới `body.dk-plain-dark ...`. Luật thầy chốt: màn học sinh tối hết. Trang giáo viên giữ sáng. Khung giống tờ giấy (bài làm, bài sửa có comment) giữ nền trắng chữ đen.
+
+## 3d. Dòng bản quyền (kit bản 5, thầy chốt 28/11/2026, bản 6 luôn nằm dưới cùng 29/11/2026)
+
+Kit tự thêm một dòng chữ nhỏ ở cuối trang (thẻ `footer.dk-foot`), giữ đúng từng chữ:
+
+> © 2026 Diamonds IELTS. Mọi bài học đều thuộc sở hữu độc quyền của Diamonds IELTS.
+
+Năm tự ghi từ 2026 tới năm hiện tại: năm 2027 thành "© 2026-2027", không ai phải sửa tay.
+
+- Chữ xám nhạt, căn giữa. Phong cảnh: chữ trắng có bóng. Nền trơn sáng, tối: theo màu `--dk-mute`.
+- Kit bản 6 (29/11/2026, thầy chốt): dòng này luôn nằm dưới cùng trang. Trang ngắn hơn màn hình thì sát đáy màn hình, trang dài thì nằm sau toàn bộ nội dung, kéo xuống hết mới thấy, không nổi che màn hình khi cuộn. Cách làm: `body.dk` cao ít nhất `100svh` (có từ trước), `.dk-foot` là `position:sticky; top:100vh` nên bị đẩy xuống sát đáy `body`. Khoảng chừa vùng an toàn đáy điện thoại nằm trong padding dưới của dòng này.
+- Web có thanh nổi ở đáy thì tăng `padding-bottom` của `.dk-foot` bằng chiều cao thanh (vd Diamonsters `body.vc-app .dk-foot`, Cổng Phụ Huynh `body.pp-tabs-on .dk-foot`). Chữ đứng ngay trên thanh, không bị che. Đừng đặt `overflow` khác `visible` cho `html` lẫn `body` cùng lúc, và đừng thêm phần tử nằm trong dòng chảy sau `footer.dk-foot`.
+- Màn nào không muốn hiện (màn thi giống máy thi, trang giáo viên) thì gắn class `dk-no-foot` lên `<body>`, bỏ đi là hiện lại.
+- Web chỉ thầy dùng (Lịch Tuần) tắt hẳn: `DK.init({ ..., copyright: false })`. Muốn câu khác cho riêng một web thì truyền `copyright: "câu khác"` (phải hỏi thầy trước).
+- Web nào có bài lấy từ sách hay nguồn ngoài (không phải trung tâm tự soạn) thì báo thầy trước khi dùng câu mặc định.
+
 ## 4. Cách gắn vào web
 
 Đặt `diamonds-kit.js` cùng thư mục với file html. Trong html, ngay trước thẻ `<script>` chính của web:
@@ -120,7 +142,7 @@ Chữ hiện cho học sinh viết cực ngắn như web thật. Ví dụ: "Đã
 - Không có hai thứ trên: bốc ngẫu nhiên.
 - Xem thử khung giờ: thêm `?dkt=22` (giờ 22) vào link.
 
-API: `DK.mode()`, `DK.portal(true/false)`, `DK.plain`, `DK.setPlain(true/false)`, `DK.theme`, `DK.setTheme(key)`, `DK.themes`, `DK.slot`, `DK.portalLink()`.
+API: `DK.mode()`, `DK.portal(true/false)`, `DK.plain`, `DK.plainDark`, `DK.setPlain(0|1|2)`, `DK.theme`, `DK.setTheme(key)`, `DK.themes`, `DK.slot`, `DK.portalLink()`.
 
 ## 8. Kiểm tra trước khi giao file
 
